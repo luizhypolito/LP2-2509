@@ -11,7 +11,6 @@ function inserirdados() {
 
     menu()
 
-
 }
 
 function todosnomes() {
@@ -37,7 +36,7 @@ function livrodados() {
 
         alert(`- DADOS DO LIVRO - \n Nome : ${livroescolhido.nome} \n Autor: ${livroescolhido.autor} \n Ano de publicação: ${livroescolhido.publicao} \n Avaliação: ${livroescolhido.avaliacao}`)
 
-    }  else {
+    } else {
 
         alert(`Livro não encontrado`)
 
@@ -51,22 +50,22 @@ function autordados() {
     let I
 
     let autoresc = prompt(`Qual autor deseja ver? `)
-    autorescolhido = livros.filter(I => livros.autor === autoresc)
 
-    if (autorescolhido.length > 0 ) {
+    for (let i = 0; i < livros.length; i++) {
 
-        for( let i = 0; i < autorescolhido.length; i ++){
+        if (livros[i].autor == autoresc) {
 
-            alert(`- DADOS DO LIVRO - \n Nome : ${autorescolhido.nome} \n Autor: ${autorescolhido.autor} \n Ano de publicação: ${autorescolhido.publicao} \n Avaliação: ${autorescolhido.avaliacao}`)
-
+            alert(`- DADOS DO LIVRO - \n Nome : ${livros[i].nome} \n Autor: ${livros[i].autor} \n Ano de publicação: ${livros[i].publicao} \n Avaliação: ${livros[i].avaliacao}`)
+           
         }
 
-
-    } else {
-
-        prompt(`Autor não encontrado`)
-
+        
     }
+
+
+
+
+
 
 }
 
