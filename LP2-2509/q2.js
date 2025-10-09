@@ -1,161 +1,127 @@
-let pokemonsNome = [
+function taxasCaptura(tipo2, pokemon2) {
 
-    { nome: "Charizard" },
-    { nome: "Pikachu" },
-    { nome: "Bubassauro" },
-]
+    let item = prompt(`Qual item você esta utilizando ? 
+                       1 - Normal
+                       2 - Raro`)
 
-let pokemonsTipo = [
+    let captura = 0
 
-    { tipo: "Normal" },
-    { tipo: "Raro" },
-    { tipo: "Lendário" },
-]
+    if (tipo2 && pokemon2) {
 
-let arma = [
+        if (tipo2 == "normal" || tipo2 == "raro") {
 
-    { tipo: "Normal" },
-    { tipo: "Raro" }
+            switch (item) {
 
-]
+                case "1":
+
+                    captura = 1.0
+                    break
+
+                case "2":
+
+                    captura = 2.0
+                    break
 
 
+            }
 
-function gerar() {
+        } else if (tipo2 == "legendario") {
 
-    let numPokemon = Math.floor(Math.random() * 2);
-    let pokemonSelect = pokemonsNome[numPokemon];
 
-    let numTipo = Math.floor(Math.random() * 2);
-    let pokemontipoSelect = pokemonsTipo[numTipo];
+            switch (item) {
 
-    alert(`Nome do Pokemon: ${pokemonSelect.nome}
-    Tipo do Pokemon: ${pokemontipoSelect.tipo}`)
+                case "1":
 
-    let armaTipo = Math.floor(Math.random() * 1);
-    let armaSelect = arma[armaTipo];
+                    captura = 0.8
+                    break
 
-    let pokemonINFO = {
+                case "2":
 
-        nome: pokemonSelect,
-        tipo: pokemontipoSelect
-
+                    captura = 1.2
+                    break
+            }
+        }
     }
 
-
-    menu()
-
+    alert(`A taxa de captura do pokemon ${pokemon2} é de: ${captura}`)
 }
 
-function taxacaptura() {
+function gerarPokemon(historicopokemon) {
 
-    let taxacapturan = 0;
-    let taxacapturar = 80;
-    let taxacaptural = 40;
-    let taxacapturaf = 20;
+    const normal = ["Pidgey", "Rattata", "Caterpie"]
+    const raro = ["Dragonite", "Gyarados", "Lapras"]
+    const legendario = ["Mewtwo", "Mew", "Zapdos"]
 
-    if (pokemontipoSelect == 0 && armaSelect == 0) {
+    let tipo = 0
+    let pokemon = 0
 
-        taxacapturaf = taxacapturan * 1.0
+    let chance = Math.random()
 
-    }
+    if (chance < 0.8) {
 
-    if (pokemontipoSelect == 1 && armaSelect == 0) {
+        tipo = "normal"
+        pokemon = normal[Math.floor(Math.random() * normal.length)]
 
-        taxacapturaf = taxacapturar * 1.0
+    } else if (chance < 0.95) {
 
-    }
-
-    if (pokemontipoSelect == 2 && armaSelect == 0) {
-
-        taxacapturaf = taxacaptural * 0.8
-
-    }
-
-    if (pokemontipoSelect == 0 && armaSelect == 1) {
-
-        taxacapturaf = taxacapturan * 2.0
-
-    }
-
-    if (pokemontipoSelect == 1 && armaSelect == 1) {
-
-        taxacapturaf = taxacapturar * 2.0
-
-    }
-
-    if (pokemontipoSelect == 2 && armaSelect == 1) {
-
-        taxacapturaf = taxacaptural * 1.2
-
-    }
-
-
-
-    alert(`- Taxa de Captura desse Pokemon -
-        ${taxacapturaf}`)
-
-
-
-}
-
-function hitorico() {
-
-    let I
-
-    let livroesc = prompt(`Qual livro deseja ver as informações? `)
-    livroescolhido = livros.find(I => I.nome === livroesc)
-
-    if (livroescolhido) {
-
-        alert(`- DADOS DO LIVRO - \n Nome : ${livroescolhido.nome} \n Autor: ${livroescolhido.autor} \n Ano de publicação: ${livroescolhido.publicao} \n Avaliação: ${livroescolhido.avaliacao}`)
-
+        tipo = "raro"
+        pokemon = raro[Math.floor(Math.random() * raro.length)]
     } else {
 
-        alert(`Livro não encontrado`)
-
+        tipo = "legendario"
+        pokemon = legendario[Math.floor(Math.random() * legendario.length)]
     }
 
+    alert(`O tipo de pokemon foi ${tipo}: ${pokemon}`)
+
+    ultimoPokemon = { tipo, pokemon }
+    historicopokemon.push(pokemon)
 
 }
 
+function historico(historicopokemon) {
 
-
-function encerrar() {
-
-    alert(`Código finalizado!`)
+    alert(`O historico é ${historicopokemon}`)
 
 }
 
 
 function menu() {
 
-    let esc = prompt(`- MENU - 
-    A) Gerar Pokemon
-    B)Capturar
-    C)Histórico 
-    D)Encerrar`)
 
-    switch (esc) {
+    let = historicopokemon = []
+    let = ultimopokemon = []
 
-        case "A":
-            gerar();
-            break;
+    do {
 
-        case "B":
-            taxacaptura();
-            break;
+        var opcao = Number(prompt(`Escolha a opção abaixo:
+                                   1. Gerar Pokemon
+                                   2. Taxas de captura
+                                   3. Histórico de pokemons gerados
+                                   0. Encerrar`))
 
-        case "C":
-            hitorico();
-            break;
+        if (opcao == `1`) {
 
-        case "D":
-            encerrar();
-            break;
+            gerarPokemon(historicopokemon)
+
+        } else if (opcao == `2`) {
+
+            if (ultimoPokemon) {
+
+                taxasCaptura(ultimoPokemon.tipo, ultimoPokemon.pokemon)
+            } else {
+
+                alert(`Não há pokemon gerado!`)
+            }
+
+        } else if (opcao == `3`) {
+
+            historico(historicopokemon)
+        }
 
 
-    }
+    } while (opcao != 0)
+
 
 
 }
